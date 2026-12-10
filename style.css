@@ -35,7 +35,13 @@ h1 {
 }
 :lang(zh-CN) h1 { letter-spacing: -.025em; line-height: 1.26; }
 h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.22; letter-spacing: -.03em; }
-.authors { min-height: 1.5em; margin-top: 16px; font-size: 1.08rem; font-weight: 650; line-height: 1.5; white-space: pre-line; }
+.authors { display: flex; justify-content: center; flex-wrap: wrap; gap: .35em 1.15em; min-height: 1.5em; margin-top: 16px; font-size: 1.08rem; font-weight: 650; line-height: 1.5; }
+.author-entry { white-space: nowrap; }
+.affiliation { display: flex; justify-content: center; flex-wrap: wrap; gap: .2em 1.2em; line-height: 1.65; }
+.affiliation-entry { max-width: 100%; }
+.author-entry sup, .affiliation-entry sup { position: relative; top: -.5em; vertical-align: baseline; font-size: .7em; line-height: 0; }
+.author-entry sup { margin-left: .12em; }
+.affiliation-entry sup { margin-right: .2em; }
 .affiliation, .venue { margin-top: 7px; color: var(--muted); }
 .top-actions, .language, .header-link { display: flex; align-items: center; }
 .top-actions { justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
@@ -50,7 +56,7 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.22; letter-spacing:
 
 .abstract-band { background: var(--soft); }
 .abstract-inner { padding-block: 32px; text-align: center; }
-.abstract-text { max-width: 76ch; margin: 16px auto 0; text-align: left; line-height: 1.8; white-space: pre-line; }
+.abstract-text { max-width: 1040px; margin: 18px auto 0; text-align: justify; line-height: 1.8; white-space: normal; overflow-wrap: break-word; }
 .content-section { padding-block: clamp(34px, 5vw, 63px); }
 .pipeline { margin-top: 21px; }
 .pipeline a { display: block; }

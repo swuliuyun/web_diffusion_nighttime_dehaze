@@ -51,6 +51,35 @@ function fillOptionalField(id, content) {
   field.hidden = !content.trim();
 }
 
+function renderAuthors() {
+  const authors = byId("authors");
+  const affiliation = byId("affiliation");
+  if (!Array.isArray(config.authors)) {
+    authors.textContent = config.authors[language];
+    fillOptionalField("affiliation", config.affiliation[language]);
+    return;
+  }
+  const authorEntries = config.authors.map((author) => {
+    const entry = document.createElement("span");
+    const numbers = document.createElement("sup");
+    entry.className = "author-entry";
+    numbers.textContent = author.affiliations.join(",");
+    entry.append(author[language], numbers);
+    return entry;
+  });
+  const institutionEntries = config.affiliations.map((institution, index) => {
+    const entry = document.createElement("span");
+    const number = document.createElement("sup");
+    entry.className = "affiliation-entry";
+    number.textContent = String(index + 1);
+    entry.append(number, institution[language]);
+    return entry;
+  });
+  authors.replaceChildren(...authorEntries);
+  affiliation.replaceChildren(...institutionEntries);
+  affiliation.hidden = institutionEntries.length === 0;
+}
+
 function updateLanguage() {
   document.documentElement.lang = language === "en" ? "en" : "zh-CN";
   for (const entry of textTranslations) entry.element.textContent = entry[language];
@@ -65,10 +94,10 @@ function updateLanguage() {
     for (const button of panel.list.children) button.textContent = methodLabel(button.dataset.method);
     updatePanel(panel);
   }
-  byId("authors").textContent = config.authors[language];
-  fillOptionalField("affiliation", config.affiliation[language]);
+  renderAuthors();
   fillOptionalField("venue", config.venue[language]);
-  fillOptionalField("abstract-text", config.abstract[language]);
+  const abstract = config.abstract[language].replace(/\s*\r?\n\s*/g, language === "zh" ? "" : " ");
+  fillOptionalField("abstract-text", abstract);
   byId("bibtex").textContent = config.bibtex;
   byId("citation").hidden = !config.bibtex.trim();
   for (const heading of document.querySelectorAll(".method-column")) {
