@@ -34,7 +34,7 @@ h1 {
   line-height: 1.16;
   text-wrap: balance;
 }
-:lang(zh-CN) h1 { letter-spacing: -.025em; line-height: 1.26; }
+:lang(zh-CN) h1 { max-width: none; font-size: min(3.5rem, 3.8vw); letter-spacing: -.025em; line-height: 1.26; white-space: nowrap; text-wrap: nowrap; }
 h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.22; letter-spacing: -.03em; }
 .authors { display: flex; justify-content: center; flex-wrap: wrap; gap: .35em 1.15em; min-height: 1.5em; margin-top: 16px; font-size: 1.08rem; font-weight: 650; line-height: 1.5; }
 .author-entry { white-space: nowrap; }

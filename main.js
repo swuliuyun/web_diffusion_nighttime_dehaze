@@ -56,6 +56,7 @@ function renderAuthors() {
   const affiliation = byId("affiliation");
   if (!Array.isArray(config.authors)) {
     authors.textContent = config.authors[language];
+    authors.hidden = !config.authors[language].trim();
     fillOptionalField("affiliation", config.affiliation[language]);
     return;
   }
@@ -76,6 +77,7 @@ function renderAuthors() {
     return entry;
   });
   authors.replaceChildren(...authorEntries);
+  authors.hidden = authorEntries.length === 0;
   affiliation.replaceChildren(...institutionEntries);
   affiliation.hidden = institutionEntries.length === 0;
 }
