@@ -3,35 +3,35 @@ window.projectConfig = {
   "paperUrl": "",
   "authors": [
     {
-      "zh": "作者1",
-      "en": "English name 1",
+      "zh": "",
+      "en": "",
       "affiliations": [
-        1
+        
       ]
     },
     {
-      "zh": "作者2",
-      "en": "English name 2",
+      "zh": "",
+      "en": "",
       "affiliations": [
-        1
+        
       ]
     },
     {
-      "zh": "作者3",
-      "en": "English name 3",
+      "zh": "",
+      "en": "",
       "affiliations": [
-        2
+        
       ]
     }
   ],
   "affiliations": [
     {
-      "zh": "机构1",
-      "en": "机构英文1"
+      "zh": "",
+      "en": ""
     },
     {
-      "zh": "机构2",
-      "en": "机构英文2"
+      "zh": "",
+      "en": ""
     }
   ],
   "venue": {
